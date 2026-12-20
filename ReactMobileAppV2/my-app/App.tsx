@@ -6,7 +6,9 @@ export default function App() {
   const [result, setResult] = useState('');
 
   const calculate = async () => {
-    const response = await fetch(`http://192.168.0.199:8000/api.php?t=${t}`); 
+    const response = await fetch(`https://vending-borax-reorder.ngrok-free.dev/api.php?t=${t}`, {
+      headers: {'ngrok-skip-browser-warning': 'true'},
+    });
     const data = await response.json(); 
     setResult(`Расстояние: ${data.distance} м\nСкорость: ${data.speed} м/с`);
   };
